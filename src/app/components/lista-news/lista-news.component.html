@@ -1,0 +1,11 @@
+<h2>Lista de Noticias</h2>
+<ul>
+  @for (item of news; track item.id) {
+    <li>
+      <div class="news-title">{{ item.titulo }}</div>
+      <div class="news-date">{{ item.fecha_publicacion | date:'longDate' }}</div>
+    </li>
+  } @empty {
+    <li>No hay noticias disponibles.</li>
+  }
+</ul>

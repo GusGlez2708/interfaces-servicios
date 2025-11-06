@@ -1,0 +1,35 @@
+<h2>Lista de Estados</h2>
+
+<button class="btn-primary" (click)="showCreateForm()">Nuevo Estado</button>
+
+<div *ngIf="showForm" class="form-container">
+  <h3>{{ editingState ? 'Editar Estado' : 'Nuevo Estado' }}</h3>
+  <form (ngSubmit)="saveState()">
+    <div class="form-field">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" [(ngModel)]="estadoData.nombre" name="nombre" required>
+    </div>
+    <div class="form-field">
+      <label for="abreviacion">Abreviación:</label>
+      <input type="text" id="abreviacion" [(ngModel)]="estadoData.abreviacion" name="abreviacion" required>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancelar</button>
+      <button type="submit" class="btn-success">{{ editingState ? 'Actualizar' : 'Crear' }}</button>
+    </div>
+  </form>
+</div>
+
+<ul>
+  @for (estado of estados; track estado.id) {
+    <li>
+      <span>{{ estado.nombre }} ({{ estado.abreviacion }})</span>
+      <div class="item-actions">
+        <button class="btn-info" (click)="showEditForm(estado)">Editar</button>
+        <button class="btn-danger" (click)="deleteEstado(estado.id!)">Eliminar</button>
+      </div>
+    </li>
+  } @empty {
+    <li>No hay estados disponibles.</li>
+  }
+</ul>

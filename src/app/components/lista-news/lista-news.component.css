@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  max-width: 1200px;
+  margin: 20px auto;
+}
+
+h2 {
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+li {
+  background-color: var(--white-color);
+  border: 1px solid #e0e0e0;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+}
+
+.news-title {
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.news-date {
+    font-size: 12px;
+    color: #777;
+}
