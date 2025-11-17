@@ -1,0 +1,135 @@
+:host {
+display: block;
+font-family: 'Arial', sans-serif;
+background-color: #1a1a1a;
+color: #e0e0e0;
+padding: 20px;
+border-radius: 8px;
+max-width: 900px;
+margin: 20px auto;
+border: 1px solid #444;
+}
+
+.flota-title {
+color: #ffffff;
+border-bottom: 2px solid #e53935; /* Rojo Imperial */
+padding-bottom: 10px;
+text-align: center;
+font-size: 1.8rem;
+}
+
+.flota-subtitle {
+color: #ccc;
+border-bottom: 1px solid #555;
+padding-bottom: 5px;
+margin-top: 30px;
+}
+
+/* Formulario */
+.flota-form {
+background-color: #222;
+padding: 20px;
+border-radius: 5px;
+margin-bottom: 30px;
+}
+.form-grid {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 15px;
+margin-bottom: 15px;
+}
+.flota-form input {
+width: 100%;
+padding: 10px;
+background-color: #333;
+border: 1px solid #555;
+color: #fff;
+border-radius: 4px;
+box-sizing: border-box; /* Importante para padding */
+}
+.flota-form button {
+background-color: #4CAF50;
+color: white;
+padding: 10px 15px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+font-weight: bold;
+}
+.flota-form button:disabled {
+background-color: #555;
+cursor: not-allowed;
+}
+
+/* Lista de Naves */
+.nave-card {
+display: grid;
+grid-template-columns: 1fr auto auto;
+gap: 15px;
+align-items: center;
+background-color: #2a2a2a;
+padding: 15px;
+border-radius: 5px;
+margin-bottom: 10px;
+border-left: 5px solid #444;
+}
+.nave-card.reparacion {
+border-left-color: #fdd835; /* Amarillo */
+}
+
+.nave-info {
+display: flex;
+flex-direction: column;
+}
+.nave-info strong {
+font-size: 1.1rem;
+color: #fff;
+}
+.nave-info small {
+color: #aaa;
+}
+
+.nave-estado {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+.status-dot {
+width: 12px;
+height: 12px;
+border-radius: 50%;
+}
+.status-dot.activo { background-color: #4CAF50; }
+.status-dot.en_reparacion { background-color: #fdd835; }
+.status-dot.destruido { background-color: #e53935; }
+
+.nave-acciones {
+display: flex;
+gap: 10px;
+}
+.nave-acciones button {
+padding: 8px 12px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+font-size: 0.9rem;
+}
+.btn-put {
+background-color: #2196F3; /* Azul */
+color: white;
+}
+.btn-delete {
+background-color: #e53935; /* Rojo Imperial */
+color: white;
+}
+
+/* Mensajes */
+.msg {
+padding: 15px;
+margin-bottom: 20px;
+border-radius: 5px;
+text-align: center;
+font-weight: bold;
+}
+.msg.error { background-color: #e53935; color: white; }
+.msg.success { background-color: #4CAF50; color: white; }
