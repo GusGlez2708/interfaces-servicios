@@ -1,12 +1,10 @@
 <header class="main-header">
-  <nav class="main-nav">
-    <ul>
-      <li><a routerLink="/categories" routerLinkActive="active">Categorías</a></li>
-      <li><a routerLink="/news" routerLinkActive="active">Noticias</a></li>
-      <li><a routerLink="/estados" routerLinkActive="active">Estados</a></li>
-      <li><a routerLink="/flota-imperial" routerLinkActive="active">Flota Imperial</a></li>
-    </ul>
-  </nav>
+  <nav>
+  <!-- Asumo que tienes un link de Login/Logout -->
+  <a routerLink="/flota" routerLinkActive="active">Flota</a>
+  <a routerLink="/emperadores" routerLinkActive="active">Emperadores</a>
+  <a routerLink="/misiones" routerLinkActive="active">Misiones</a>
+</nav>
 </header>
 <main>
   <router-outlet />

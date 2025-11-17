@@ -1,54 +1,42 @@
-<div class="flota-container">
-  <h2 class="flota-title">Gestión de Flota Imperial</h2>
+<div class="crud-container">
+  <h2 class="crud-title">Gestión de Flota Imperial</h2>
+  @if (errorMsg()) { <div class="msg error">{{ errorMsg() }}</div> }
 
-<!-- Mensajes de Estado -->
-
-@if (errorMsg()) {
-`<div class="msg error">`{{ errorMsg() }}`</div>`
-}
-@if (successMsg()) {
-`<div class="msg success">`{{ successMsg() }}`</div>`
-}
-
-<!-- Formulario para Crear Nave (POST) -->
-
-<form [formGroup]="naveForm" (ngSubmit)="onCrearNave()" class="flota-form">
-    <h3>Registrar Nueva Unidad</h3>
-    <div class="form-grid">
-      <input formControlName="nombre" placeholder="Designación (Ej: Devastator)">
+  <form [formGroup]="naveForm" (ngSubmit)="onFormSubmit()" class="crud-form">
+    <h3>{{ editMode() ? 'Actualizar Nave' : 'Registrar Nueva Nave' }}</h3>
+    <div class="form-grid-3">
+      <input formControlName="nombre" placeholder="Nombre (Ej: Devastator)">
       <input formControlName="clase" placeholder="Clase (Ej: Destructor Estelar)">
       <input formControlName="tripulacion" type="number" placeholder="Tripulación">
     </div>
-    <button type="submit" [disabled]="naveForm.invalid">Asignar a la Flota (POST)</button>
+    <select formControlName="estado_operativo">
+      <option value="activo">Activo</option>
+      <option value="en_reparacion">En Reparación</option>
+      <option value="destruido">Destruido</option>
+    </select>
+    <div class="form-actions">
+      <button type="submit" [disabled]="naveForm.invalid">{{ editMode() ? 'Actualizar' : 'Crear' }}</button>
+      @if (editMode()) {
+        <button type="button" (click)="resetForm()" class="btn-secondary">Cancelar</button>
+      }
+    </div>
   </form>
 
-<!-- Lista de Naves (GET) -->
-
-<h3 class="flota-subtitle">Hangar Principal</h3>
-  <div class="flota-lista">
+  <h3 class="crud-subtitle">Flota Registrada</h3>
+  <div class="crud-list">
     @for (nave of naves(); track nave.id) {
-      <div class="nave-card" [class.reparacion]="nave.estado_operativo === 'en_reparacion'">
-        <div class="nave-info">
-          <strong>{{ nave.nombre }}</strong>
-          <small>{{ nave.clase }} | Tripulación: {{ nave.tripulacion }}</small>
+      <div class="crud-card">
+        <div class="card-info">
+          <strong>{{ nave.nombre }}</strong> ({{nave.clase}})
+          <small>Tripulación: {{ nave.tripulacion }} | Estado: {{nave.estado_operativo}}</small>
         </div>
-        <div class="nave-estado">
-          <span class="status-dot" [ngClass]="nave.estado_operativo"></span>
-          {{ nave.estado_operativo }}
-        </div>
-        <div class="nave-acciones">
-          <!-- Botón de Actualizar (PUT) -->
-          <button (click)="onActualizarEstado(nave.id!, nave.estado_operativo)" class="btn-put">
-            {{ nave.estado_operativo === 'activo' ? 'Reparar (PUT)' : 'Activar (PUT)' }}
-          </button>
-          <!-- Botón de Eliminar (DELETE) -->
-          <button (click)="onEliminarNave(nave.id!)" class="btn-delete">
-            Destruir (DELETE)
-          </button>
+        <div class="card-actions">
+          <button (click)="onEdit(nave)" class="btn-edit">Editar</button>
+          <button (click)="onDelete(nave.id!)" class="btn-delete">Eliminar</button>
         </div>
       </div>
     } @empty {
-      <p>El hangar está vacío. No hay naves en la flota.</p>
+      <p>No hay naves en la flota.</p>
     }
   </div>
 </div>

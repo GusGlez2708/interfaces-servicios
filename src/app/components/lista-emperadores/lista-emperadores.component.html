@@ -1,0 +1,42 @@
+<div class="crud-container">
+  <h2 class="crud-title">Gestión de Lores Sith</h2>
+  @if (errorMsg()) { <div class="msg error">{{ errorMsg() }}</div> }
+
+  <form [formGroup]="itemForm" (ngSubmit)="onFormSubmit()" class="crud-form">
+    <h3>{{ editMode() ? 'Actualizar Lord Sith' : 'Registrar Lord Sith' }}</h3>
+    <div class="form-grid-3">
+      <input formControlName="nombre" placeholder="Nombre (Ej: Palpatine)">
+      <input formControlName="titulo" placeholder="Título (Ej: Emperador)">
+    </div>
+    <select formControlName="estado">
+      <option value="vivo">Vivo</option>
+      <option value="muerto">Muerto</option>
+      <option value="clonado">Clonado</option>
+      <option value="desconocido">Desconocido</option>
+    </select>
+    <div class="form-actions">
+      <button type="submit" [disabled]="itemForm.invalid">{{ editMode() ? 'Actualizar' : 'Crear' }}</button>
+      @if (editMode()) {
+        <button type="button" (click)="reset()" class="btn-secondary">Cancelar</button>
+      }
+    </div>
+  </form>
+
+  <h3 class="crud-subtitle">Lores Registrados</h3>
+  <div class="crud-list">
+    @for (item of items(); track item.id) {
+      <div class="crud-card">
+        <div class="card-info">
+          <strong>{{ item.nombre }}</strong> ({{item.titulo}})
+          <small>Estado: {{item.estado}}</small>
+        </div>
+        <div class="card-actions">
+          <button (click)="onEdit(item)" class="btn-edit">Editar</button>
+          <button (click)="onDelete(item.id!)" class="btn-delete">Eliminar</button>
+        </div>
+      </div>
+    } @empty {
+      <p>No hay Lores Sith registrados.</p>
+    }
+  </div>
+</div>
